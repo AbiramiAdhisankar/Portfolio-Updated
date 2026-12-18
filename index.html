@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abirami A | MCA Candidate & Full-Stack / AI & Mobile Developer</title>
+  <meta name="description" content="Portfolio of Abirami A — MCA Candidate, Full-Stack Developer, Android Engineer, and AI & Data Intern at IITM Pravartak Technologies Foundation." />
+
+  <!-- Google Fonts: Poppins (Headings) & DM Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            display: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            teal: {
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            },
+            obsidian: {
+              950: '#08080A',
+              900: '#111115',
+              850: '#16161C',
+              800: '#1E1E24',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Strict Teal, Black, and White Custom Variables & Smooth Transitions */
+    :root {
+      --bg-primary: #08080A;
+      --bg-secondary: #111115;
+      --bg-card: #111115;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A1A1AA;
+      --border-color: #222228;
+      --teal-accent: #14B8A6;
+      --teal-glow: rgba(20, 184, 166, 0.18);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Subtle Geometric Architectural Grid Pattern */
+    .hero-grid {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(20, 184, 166, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 184, 166, 0.08) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 50%, transparent 100%);
+    }
+
+    /* Navigation Link Animated Underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #14B8A6;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 999px;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Card Interactive Hover Elevation & Teal Glow */
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: #14B8A6;
+      box-shadow: 0 18px 38px -12px var(--teal-glow), 0 0 0 1px rgba(20, 184, 166, 0.35);
+    }
+    .project-card .card-arrow {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+    }
+    .project-card:hover .card-arrow {
+      transform: translate(4px, -4px);
+      color: #14B8A6;
+    }
+
+    /* Interactive Skill Pill Hover Fill */
+    .skill-pill {
+      border: 1px solid var(--border-color);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .skill-pill:hover {
+      background-color: #0D9488;
+      border-color: #14B8A6;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(13, 148, 136, 0.55);
+    }
+
+    /* Ambient Teal Orb Pulse */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-16px) scale(1.04); }
+    }
+    .animate-orb {
+      animation: floatSlow 8s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08080A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0D9488;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #14B8A6;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 border-b border-zinc-800/80 bg-obsidian-950/85 backdrop-blur-md transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Monogram & Name -->
+      <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-lg bg-teal-500 text-obsidian-950 font-heading font-bold text-sm flex items-center justify-center shadow-md shadow-teal-500/20 group-hover:scale-105 transition-transform">
+          AA
+        </div>
+        <span class="font-heading font-bold tracking-tight text-lg text-white">
+          Abirami <span class="text-teal-400">A</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#home" class="nav-link active hover:text-teal-400 transition-colors">Home</a>
+        <a href="#skills" class="nav-link hover:text-teal-400 transition-colors">Skills</a>
+        <a href="#projects" class="nav-link hover:text-teal-400 transition-colors">Projects</a>
+        <a href="#experience" class="nav-link hover:text-teal-400 transition-colors">Experience</a>
+        <a href="#education" class="nav-link hover:text-teal-400 transition-colors">Education</a>
+        <a href="#contact" class="nav-link hover:text-teal-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Connect CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-teal-600 hover:bg-teal-500 text-white shadow-sm shadow-teal-600/30 transition-all duration-200"
+        >
+          Hire / Connect
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          aria-label="Open Navigation Menu"
+          class="md:hidden p-2.5 rounded-xl border border-zinc-800 bg-obsidian-900 text-white"
+        >
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-obsidian-950 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-teal-500/10 hover:text-teal-500">Home</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-teal-500/10 hover:text-teal-500">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-teal-500/10 hover:text-teal-500">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-teal-500/10 hover:text-teal-500">Experience</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-teal-500/10 hover:text-teal-500">Education</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-teal-500/10 hover:text-teal-500">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+      <!-- Subtle Architectural Grid & Ambient Teal Glow -->
+      <div class="absolute inset-0 hero-grid pointer-events-none"></div>
+      <div class="absolute -top-24 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl animate-orb pointer-events-none"></div>
+      <div class="absolute bottom-10 left-10 w-72 h-72 bg-teal-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Content Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Name & Headline -->
+            <div class="reveal space-y-3" style="transition-delay: 100ms;">
+              <p class="text-sm uppercase tracking-widest text-teal-400 font-semibold">
+                Hello, I'm
+              </p>
+              <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08]">
+                Abirami A
+              </h1>
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold text-zinc-300">
+                MCA Candidate & <span class="text-teal-400">Full-Stack / AI & Mobile Developer</span>
+              </h2>
+            </div>
+
+            <!-- Career Objective / Bio -->
+            <p class="reveal text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed" style="transition-delay: 200ms;">
+              Motivated and enthusiastic computer applications postgraduate student passionate about building intelligent AI assistants, secure full-stack platforms, native Android applications, and scalable data pipelines.
+            </p>
+
+            <!-- CTA Buttons & Social Links -->
+            <div class="reveal pt-2 flex flex-wrap items-center gap-4" style="transition-delay: 320ms;">
+              <a
+                href="Abirami Resume.pdf"
+                download="Abirami Resume.pdf"
+                class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm shadow-lg shadow-teal-600/25 hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <i class="fa-solid fa-download text-xs group-hover:translate-y-0.5 transition-transform"></i>
+                Download Resume
+              </a>
+
+              <a
+                href="mailto:abiramia3010@gmail.com"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl border border-zinc-700 bg-obsidian-900 text-white hover:border-teal-400 font-semibold text-sm hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <i class="fa-regular fa-envelope text-teal-400"></i>
+                Get In Touch
+              </a>
+
+              <!-- Social Icon Strip -->
+              <div class="flex items-center gap-2.5 sm:ml-2">
+                <a
+                  href="https://github.com/AbiramiAdhisankar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub Profile"
+                  class="w-11 h-11 rounded-xl border border-zinc-800 bg-obsidian-900 flex items-center justify-center text-white hover:bg-teal-600 hover:border-teal-500 hover:text-white transition-all duration-200"
+                >
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/abirami-a-b73b02295"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
+                  class="w-11 h-11 rounded-xl border border-zinc-800 bg-obsidian-900 flex items-center justify-center text-white hover:bg-teal-600 hover:border-teal-500 hover:text-white transition-all duration-200"
+                >
+                  <i class="fa-brands fa-linkedin-in text-lg"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Portrait Image (myimage.jpeg) -->
+          <div class="lg:col-span-5 reveal flex justify-center lg:justify-end" style="transition-delay: 250ms;">
+            <div class="relative w-full max-w-sm group">
+              <!-- Subtle Teal Glow Behind Photo -->
+              <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-teal-600 via-teal-400 to-teal-600 opacity-30 blur-lg group-hover:opacity-55 transition-opacity duration-500"></div>
+
+              <!-- Image Container -->
+              <div class="relative rounded-3xl overflow-hidden border-2 border-zinc-800 group-hover:border-teal-500/80 bg-obsidian-900 shadow-2xl transition-all duration-500">
+                <img
+                  src="myimage.jpeg"
+                  alt="Abirami A"
+                  class="w-full aspect-[4/5] object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TECHNICAL SKILLS MATRIX SECTION -->
+    <section id="skills" class="py-20 bg-obsidian-900/60 border-y border-zinc-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl mb-14">
+          <span class="text-xs uppercase tracking-widest text-teal-400 font-semibold">
+            Technical Stack
+          </span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Technical Skills Matrix
+          </h2>
+          <p class="mt-3 text-zinc-400 text-sm sm:text-base">
+            Core languages, web development technologies, artificial intelligence workflows, development platforms, databases, and game engines.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Category 1: Languages -->
+          <div class="reveal project-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-white">Languages</h3>
+                <p class="text-xs text-zinc-500">Core programming & querying</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Python</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Java</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">SQL</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Javascript</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">PHP</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Web Development -->
+          <div class="reveal project-card rounded-2xl p-6" style="transition-delay: 60ms;">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-white">Web Development</h3>
+                <p class="text-xs text-zinc-500">Frontend & modern UI frameworks</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">HTML5</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">CSS3</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Tailwind CSS</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">react.js</span>
+            </div>
+          </div>
+
+          <!-- Category 3: AI -->
+          <div class="reveal project-card rounded-2xl p-6" style="transition-delay: 120ms;">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-white">AI</h3>
+                <p class="text-xs text-zinc-500">LLM pipelines & data engineering</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Prompt Engineering</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Document and Data Validation</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Chunking</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Annotation</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Tools and Platforms -->
+          <div class="reveal project-card rounded-2xl p-6" style="transition-delay: 180ms;">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-white">Tools and Platforms</h3>
+                <p class="text-xs text-zinc-500">IDEs, mobile SDK & collaboration</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Android Studio</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">VS Code</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Github</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Google Workspace</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Antigravity</span>
+            </div>
+          </div>
+
+          <!-- Category 5: Database -->
+          <div class="reveal project-card rounded-2xl p-6" style="transition-delay: 240ms;">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-white">Database</h3>
+                <p class="text-xs text-zinc-500">Relational, local & cloud storage</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">SQLite</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Firebase</span>
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">MySQL</span>
+            </div>
+          </div>
+
+          <!-- Category 6: Game Engine -->
+          <div class="reveal project-card rounded-2xl p-6" style="transition-delay: 300ms;">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-white">Game Engine</h3>
+                <p class="text-xs text-zinc-500">Interactive 3D physics & prototyping</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="skill-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian-950 text-zinc-200 cursor-default">Godot Engine</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJECTS SHOWCASE SECTION (Horizontal Split Showcase Layout) -->
+    <section id="projects" class="py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header & Filter Tabs -->
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-teal-400 font-semibold">
+              Featured Engineering Work
+            </span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+              Projects Showcase
+            </h2>
+            <p class="mt-2 text-zinc-400 text-sm sm:text-base max-w-xl">
+              From full-stack document engines and native Android applications to IoT safety systems and interactive games.
+            </p>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 text-white shadow-sm transition-all">
+              All
+            </button>
+            <button data-filter="ai-chatbot" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-zinc-800 bg-obsidian-900 text-zinc-300 hover:border-teal-500 transition-all">
+              AI & Chatbot
+            </button>
+            <button data-filter="web-fullstack" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-zinc-800 bg-obsidian-900 text-zinc-300 hover:border-teal-500 transition-all">
+              Web & Full-Stack
+            </button>
+            <button data-filter="android" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-zinc-800 bg-obsidian-900 text-zinc-300 hover:border-teal-500 transition-all">
+              Android Apps
+            </button>
+            <button data-filter="iot-games" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-zinc-800 bg-obsidian-900 text-zinc-300 hover:border-teal-500 transition-all">
+              IoT & Games
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Showcase Rows -->
+        <div id="projects-grid" class="space-y-12">
+          <!-- Rows rendered dynamically by script -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE SECTION -->
+    <section id="experience" class="py-20 bg-obsidian-900/60 border-y border-zinc-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal max-w-2xl mb-14">
+          <span class="text-xs uppercase tracking-widest text-teal-400 font-semibold">
+            Professional Background
+          </span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Experience
+          </h2>
+          <p class="mt-3 text-zinc-400 text-sm sm:text-base">
+            Industry internship experience in AI data engineering, document chunking, and structured extraction workflows.
+          </p>
+        </div>
+
+        <div class="reveal max-w-3xl space-y-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Industry Experience</h3>
+          </div>
+
+          <div class="relative pl-6 border-l-2 border-teal-500 space-y-6">
+            <div class="project-card rounded-2xl p-6 relative">
+              <!-- Timeline Dot -->
+              <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-teal-500 ring-4 ring-obsidian-950"></span>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-300">
+                  Apr 2026 – Present
+                </span>
+                <span class="text-xs font-medium text-zinc-500">Current Role</span>
+              </div>
+
+              <h4 class="text-lg font-bold text-white">
+                Data & AI Intern
+              </h4>
+              <p class="text-sm font-semibold text-teal-400 mb-4">
+                IITM Pravartak Technologies Foundation
+              </p>
+
+              <ul class="space-y-2.5 text-sm text-zinc-300">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-teal-500 mt-1 text-xs"></i>
+                  <span>Engineered document chunking pipelines to prepare unstructured corpora for Retrieval-Augmented Generation (RAG) workflows.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-teal-500 mt-1 text-xs"></i>
+                  <span>Performed high-precision data annotation and multi-stage data validation to ensure dataset integrity and model accuracy.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-check text-teal-500 mt-1 text-xs"></i>
+                  <span>Built automated web scraping scripts and structured data extraction workflows for downstream AI processing.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDUCATION SECTION -->
+    <section id="education" class="py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal max-w-2xl mb-14">
+          <span class="text-xs uppercase tracking-widest text-teal-400 font-semibold">
+            Academic Credentials
+          </span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Education
+          </h2>
+          <p class="mt-3 text-zinc-400 text-sm sm:text-base">
+            Strong academic foundations in Computer Applications and Information Technology.
+          </p>
+        </div>
+
+        <div class="reveal max-w-3xl space-y-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Academic Education</h3>
+          </div>
+
+          <div class="relative pl-6 border-l-2 border-zinc-700 space-y-6">
+            <!-- Education 1: MCA -->
+            <div class="project-card rounded-2xl p-6 relative">
+              <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-teal-500 ring-4 ring-obsidian-950"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-300">
+                  2025 – Present
+                </span>
+                <span class="text-xs font-medium text-zinc-500">Postgraduate</span>
+              </div>
+              <h4 class="text-lg font-bold text-white">
+                Master of Computer Applications (MCA)
+              </h4>
+              <p class="text-sm font-medium text-zinc-400 mt-1">
+                Shrimati Indira Gandhi College, Tiruchirappalli
+              </p>
+            </div>
+
+            <!-- Education 2: B.Sc. IT -->
+            <div class="project-card rounded-2xl p-6 relative">
+              <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-zinc-600 ring-4 ring-obsidian-950"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-800 text-zinc-200">
+                  2022 – 2025
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-600 text-white">
+                  CGPA: 8.7 / 10
+                </span>
+              </div>
+              <h4 class="text-lg font-bold text-white">
+                B.Sc. Information Technology
+              </h4>
+              <p class="text-sm font-medium text-zinc-400 mt-1">
+                Cauvery College for Women (Autonomous), Tiruchirappalli
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-obsidian-900/60 border-t border-zinc-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl mb-14">
+          <span class="text-xs uppercase tracking-widest text-teal-400 font-semibold">
+            Get In Touch
+          </span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Let's Build Something Impactful
+          </h2>
+          <p class="mt-3 text-zinc-400 text-sm sm:text-base">
+            Open to entry-level software engineering roles, AI/full-stack internships, and collaborative technical projects.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Contact Cards -->
+          <div class="lg:col-span-5 space-y-4 reveal">
+            <!-- Email Card with Copy-to-Clipboard -->
+            <div class="project-card rounded-2xl p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
+                  <i class="fa-regular fa-envelope text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider">Email</p>
+                  <a href="mailto:abiramia3010@gmail.com" class="text-sm sm:text-base font-semibold text-white hover:text-teal-400 truncate block">
+                    abiramia3010@gmail.com
+                  </a>
+                </div>
+              </div>
+              <button
+                id="copy-email-btn"
+                title="Copy email to clipboard"
+                class="px-3 py-2 rounded-xl border border-zinc-700 text-xs font-semibold hover:bg-teal-600 hover:border-teal-500 hover:text-white transition-all shrink-0"
+              >
+                <i class="fa-regular fa-copy mr-1"></i> Copy
+              </button>
+            </div>
+
+            <!-- LinkedIn Card -->
+            <a href="https://www.linkedin.com/in/abirami-a-b73b02295" target="_blank" rel="noopener noreferrer" class="project-card rounded-2xl p-5 flex items-center justify-between gap-4 block">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-linkedin-in text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider">LinkedIn</p>
+                  <p class="text-sm sm:text-base font-semibold text-white">
+                    linkedin.com/in/abirami-a-b73b02295
+                  </p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-zinc-400 card-arrow"></i>
+            </a>
+
+            <!-- GitHub Card -->
+            <a href="https://github.com/AbiramiAdhisankar" target="_blank" rel="noopener noreferrer" class="project-card rounded-2xl p-5 flex items-center justify-between gap-4 block">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider">GitHub</p>
+                  <p class="text-sm sm:text-base font-semibold text-white">
+                    github.com/AbiramiAdhisankar
+                  </p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-zinc-400 card-arrow"></i>
+            </a>
+          </div>
+
+          <!-- Right: Interactive Message Form (Wired to EmailJS) -->
+          <div class="lg:col-span-7 reveal" style="transition-delay: 120ms;">
+            <form id="contact-form" class="project-card rounded-2xl p-6 sm:p-8 space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                    Your Name
+                  </label>
+                  <input
+                    id="sender-name"
+                    name="name"
+                    type="text"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border border-zinc-800 bg-obsidian-950 text-white text-sm focus:outline-none focus:border-teal-500 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                    Your Email
+                  </label>
+                  <input
+                    id="sender-email"
+                    name="email"
+                    type="email"
+                    required
+                    class="w-full px-4 py-3 rounded-xl border border-zinc-800 bg-obsidian-950 text-white text-sm focus:outline-none focus:border-teal-500 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-subject" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                  Subject
+                </label>
+                <input
+                  id="sender-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-zinc-800 bg-obsidian-950 text-white text-sm focus:outline-none focus:border-teal-500 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                  Message
+                </label>
+                <textarea
+                  id="sender-message"
+                  name="message"
+                  rows="4"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-zinc-800 bg-obsidian-950 text-white text-sm focus:outline-none focus:border-teal-500 transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm shadow-lg shadow-teal-600/25 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                <i class="fa-regular fa-paper-plane"></i>
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 bg-obsidian-950 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+        <span class="text-sm font-semibold text-white">Abirami A</span>
+        <span class="text-xs text-zinc-500 font-medium">• Tiruchirappalli, TN</span>
+      </div>
+
+      <p class="text-xs text-zinc-500 text-center">
+        © <span id="current-year"></span> Abirami A. Crafted with Teal, Black & White precision.
+      </p>
+
+      <div class="flex items-center gap-4 text-sm text-zinc-500">
+        <a href="https://github.com/AbiramiAdhisankar" target="_blank" rel="noopener noreferrer" class="hover:text-teal-500 transition-colors" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/abirami-a-b73b02295" target="_blank" rel="noopener noreferrer" class="hover:text-teal-500 transition-colors" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="mailto:abiramia3010@gmail.com" class="hover:text-teal-500 transition-colors" aria-label="Email">
+          <i class="fa-regular fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ease-out"
+  >
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white text-obsidian-950 border border-teal-500 shadow-2xl">
+      <div class="w-7 h-7 rounded-lg bg-teal-500 text-white flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-check text-xs"></i>
+      </div>
+      <p id="toast-message" class="text-xs sm:text-sm font-medium pr-2">Notification</p>
+    </div>
+  </div>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <!-- Interactive Logic -->
+  <script>
+    // 1. Project Dataset (Showcase Layout matching screenshot style)
+    const projectsData = [
+      {
+        title: "DocReady",
+        categories: ["web-fullstack"],
+        description:
+          "A web application designed to make Word (.docx) document formatting simpler and faster. Upload a document, customize fonts, sizes, alignment, spacing, and page settings for a cleaner, consistent layout, and download the formatted result. Documents are processed temporarily rather than permanently stored.",
+        stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Python", "FastAPI", "python-docx", "Render"],
+        image: "docready.jpeg",
+        primaryBtn: { label: "View on GitHub", url: "https://github.com/AbiramiAdhisankar/Docready" },
+        secondaryBtn: { label: "Live Demo", url: "https://docready-frontend.onrender.com" }
+      },
+      {
+        title: "Lumi AI",
+        categories: ["ai-chatbot", "android"],
+        description:
+          "AI-powered floating voice assistant overlay for Android featuring real-time speech recognition, text-to-speech synthesis, and Groq API integration.",
+        stack: ["Java", "Android Studio", "Groq API", "Android SDK"],
+        image: "lumiai.jpeg",
+        primaryBtn: { label: "View on GitHub", url: "https://github.com/AbiramiAdhisankar/Lumi-AI" },
+        secondaryBtn: { label: "Download APK", url: "#" }
+      },
+      {
+        title: "Expense Tracker",
+        categories: ["android"],
+        description:
+          "A fully functional Android expense tracker designed to manage daily expenses and income with categorized transactions, financial reports, and a customizable user interface.",
+        stack: ["Java", "Android Studio", "SQLite", "SharedPreferences", "Canvas"],
+        image: "expensetracker.jpeg",
+        primaryBtn: { label: "View on GitHub", url: "https://github.com/AbiramiAdhisankar/Expense-Tracker" },
+        secondaryBtn: { label: "Download APK", url: "https://github.com/AbiramiAdhisankar/Expense-Tracker/releases/tag/v1.0.0" }
+      },
+      {
+        title: "MindMate AI",
+        categories: ["ai-chatbot", "android"],
+        description:
+          "Intelligent Android assistant and smart task scheduler with Groq API conversational memory, voice input, auto-speak TTS, exact alarms, and theme switching.",
+        stack: ["Java", "Android Studio", "Groq API", "Room", "SQLite"],
+        image: "mindmate.jpeg",
+        primaryBtn: { label: "View on GitHub", url: "https://github.com/AbiramiAdhisankar/Mindmate-AI-" },
+        secondaryBtn: { label: "Download APK", url: "https://github.com/AbiramiAdhisankar/Mindmate-AI-/releases/tag/version_1.0" }
+      },
+      {
+        title: "Aara Music",
+        categories: ["android"],
+        description:
+          "Native Android music player application featuring a sleek dark-accented UI, curated recommendation lists, API integration, and a persistent mini-player.",
+        stack: ["Java", "Android Studio", "XML", "OkHttp", "Gson"],
+        image: "aaramusic.jpeg",
+        primaryBtn: { label: "View on GitHub", url: "https://github.com/AbiramiAdhisankar" },
+        secondaryBtn: { label: "Download APK", url: "#" }
+      },
+      {
+        title: "Prime Cals",
+        categories: ["android"],
+        description:
+          "Native Android mathematical calculator supporting multi-operand expression evaluation alongside dedicated LCM, GCD, and prime number utilities.",
+        stack: ["Java", "Android Studio", "XML"],
+        image: "calculator.jpeg",
+        primaryBtn: { label: "View on GitHub", url: "https://github.com/AbiramiAdhisankar/Prime-Cals" },
+        secondaryBtn: { label: "Download APK", url: "https://github.com/AbiramiAdhisankar/Prime-Cals/releases/tag/v2.0.0" }
+      },
+      {
+        title: "Guard Mine",
+        categories: ["iot-games"],
+        description:
+          "IoT-enabled mining safety helmet integrating real-time temperature, humidity, and heart-rate/SpO2 monitoring with instant mobile alerts.",
+        stack: ["IoT", "DHT11", "MAX30100", "Blynk", "Embedded C"],
+        image: "guardmine.jpeg",
+        primaryBtn: { label: "View on GitHub", url: "https://github.com/AbiramiAdhisankar" },
+        secondaryBtn: null
+      },
+      {
+        title: "Spot the Difference Game",
+        categories: ["iot-games"],
+        description:
+          "Interactive puzzle game challenging players to identify subtle visual differences between paired images with score tracking, hints, and responsive gameplay.",
+        stack: ["HTML", "CSS", "JavaScript", "Game Logic"],
+        image: "spotthedifference.jpeg",
+        primaryBtn: { label: "View on GitHub", url: "https://github.com/AbiramiAdhisankar" },
+        secondaryBtn: null
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projects-grid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    // Render project showcase rows with full uncropped image sizing
+    function renderProjects(filter = "all") {
+      const filtered =
+        filter === "all"
+          ? projectsData
+          : projectsData.filter((p) => p.categories.includes(filter));
+
+      projectsGrid.innerHTML = filtered
+        .map(
+          (project, index) => `
+          <article
+            class="project-card rounded-3xl p-7 sm:p-10 grid lg:grid-cols-12 gap-8 items-center"
+            style="animation: fadeInCard 0.45s cubic-bezier(0.22, 1, 0.36, 1) ${index * 60}ms both;"
+          >
+            <!-- Left Content Column -->
+            <div class="lg:col-span-7 space-y-5">
+              <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                ${project.title}
+              </h3>
+
+              <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
+                ${project.description}
+              </p>
+
+              <!-- Bullet-Separated Teal Tech Stack -->
+              <p class="text-sm sm:text-base font-medium text-teal-400">
+                ${project.stack.join(" • ")}
+              </p>
+
+              <!-- Pill Action Buttons -->
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <a
+                  href="${project.primaryBtn.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-6 py-3 rounded-full border-2 border-teal-400 text-teal-400 hover:bg-teal-400 hover:text-obsidian-950 font-semibold text-sm transition-all duration-200"
+                >
+                  ${project.primaryBtn.label}
+                </a>
+                ${
+                  project.secondaryBtn
+                    ? `<a
+                        href="${project.secondaryBtn.url}"
+                        ${project.secondaryBtn.url.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}
+                        class="px-6 py-3 rounded-full border-2 border-teal-400 text-teal-400 hover:bg-teal-400 hover:text-obsidian-950 font-semibold text-sm transition-all duration-200"
+                      >
+                        ${project.secondaryBtn.label}
+                      </a>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <!-- Right Project Image Preview (object-contain so images are never cut off) -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+              <div class="w-full max-w-md min-h-[220px] max-h-[340px] rounded-2xl overflow-hidden border border-zinc-800 bg-obsidian-950/90 p-3 flex items-center justify-center">
+                <img
+                  src="${project.image}"
+                  alt="${project.title} Project"
+                  class="w-full h-full max-h-[310px] object-contain rounded-xl text-sm text-zinc-400"
+                />
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // Add keyframe animation for filtered cards
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+      @keyframes fadeInCard {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    // Filter button click handlers
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("active", "bg-teal-600", "text-white", "shadow-sm");
+          b.classList.add(
+            "border",
+            "border-zinc-800",
+            "bg-obsidian-900",
+            "text-zinc-300"
+          );
+        });
+
+        btn.classList.add("active", "bg-teal-600", "text-white", "shadow-sm");
+        btn.classList.remove(
+          "border",
+          "border-zinc-800",
+          "bg-obsidian-900",
+          "text-zinc-300"
+        );
+
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Initial render
+    renderProjects("all");
+
+    // 2. Mobile Navigation Drawer
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+      });
+    });
+
+    // 3. IntersectionObserver Scroll Reveal Animations
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 4. Active Navigation Scroll-Spy
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+      let currentSection = "home";
+      const scrollY = window.scrollY + 140;
+
+      sections.forEach((sec) => {
+        if (scrollY >= sec.offsetTop && scrollY < sec.offsetTop + sec.offsetHeight) {
+          currentSection = sec.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active", "text-teal-400");
+        if (link.getAttribute("href") === `#${currentSection}`) {
+          link.classList.add("active", "text-teal-400");
+        }
+      });
+    });
+
+    // 5. Toast Helper
+    const toastEl = document.getElementById("toast");
+    const toastMsgEl = document.getElementById("toast-message");
+    let toastTimeout;
+
+    function showToast(message) {
+      toastMsgEl.textContent = message;
+      toastEl.classList.remove("translate-y-24", "opacity-0");
+      toastEl.classList.add("translate-y-0", "opacity-100");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add("translate-y-24", "opacity-0");
+        toastEl.classList.remove("translate-y-0", "opacity-100");
+      }, 3400);
+    }
+
+    // 6. Copy Email to Clipboard
+    const copyEmailBtn = document.getElementById("copy-email-btn");
+    copyEmailBtn.addEventListener("click", () => {
+      const email = "abiramia3010@gmail.com";
+      const tempInput = document.createElement("input");
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied abiramia3010@gmail.com to clipboard!");
+      } catch (err) {
+        showToast("Email: abiramia3010@gmail.com");
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // 7. Interactive Contact Form Submission (EmailJS)
+    emailjs.init("Xbg4gZ0lA-Q1BEmV9");
+
+    const contactForm = document.getElementById("contact-form");
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = "Sending...";
+
+      emailjs
+        .sendForm("service_ce7lsij", "template_d1e0c6q", contactForm)
+        .then(() => {
+          const name = document.getElementById("sender-name").value.trim();
+          showToast(`Thank you, ${name}! Your message has been sent.`);
+          contactForm.reset();
+        })
+        .catch((error) => {
+          showToast("Failed to send message. Please try again.");
+          console.error("EmailJS Error:", error);
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        });
+    });
+
+    // 8. Dynamic Footer Year
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
